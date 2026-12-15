@@ -173,6 +173,39 @@
   #pratica .lista li { font-size:24px; padding:12px 0 12px 34px; }
   #pratica .foto { left:860px; top:258px; width:644px; height:520px; }
 
+
+  /* ===== revisão 2026-12 ===== */
+  .painelx { position:absolute; background:#fff; border:1px solid var(--linha); border-radius:16px; box-shadow:var(--sombra); }
+  .btnx { font:700 20px/1 var(--txt); padding:14px 18px; border-radius:12px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); cursor:pointer; transition:.2s var(--ease); white-space:nowrap; }
+  .btnx:hover { transform:translateY(-2px); } .btnx:disabled { opacity:.4; cursor:default; transform:none; }
+  .btnx.on { background:var(--tinta); color:#fff; } .btnx.verde { background:var(--ok); border-color:var(--ok); color:#fff; } .btnx.verm { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .guia { position:absolute; margin:0; padding:14px 20px; border-radius:14px; background:#fff8e1; border:2px solid #E0A100; font:500 18px/1.45 var(--txt); color:var(--tinta2); }
+  .guia b { color:var(--tinta); }
+  .msgx { position:absolute; margin:0; font:600 22px/1.4 var(--txt); color:var(--tinta2); }
+  .nvx { display:inline-block; font:700 14px/1 var(--mono); padding:6px 9px; border-radius:7px; color:#fff; }
+  .nvx.alto { background:var(--acento); } .nvx.medio { background:#E0A100; } .nvx.baixo { background:var(--ok); }
+
+  /* simulações simples */
+  .slide .pergunta { position:absolute; left:96px; top:258px; width:1408px; margin:0; font:600 30px/1.35 var(--txt); }
+  .slide .baixo { position:absolute; left:96px; top:640px; width:1408px; display:flex; gap:14px; align-items:center; }
+  .slide .baixo .res { margin:0 0 0 10px; flex:1; font:700 26px/1.35 var(--txt); }
+  #horas .cartas { position:absolute; left:96px; top:340px; width:1408px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  #horas .carta { padding:22px 14px; border-radius:18px; border:3px solid var(--linha); background:#fff; cursor:pointer; text-align:center; transition:.2s var(--ease); min-height:250px; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  #horas .carta:hover { transform:translateY(-4px); }
+  #horas .carta .em { font-size:64px; line-height:1; }
+  #horas .carta h3 { margin:0; font:700 24px/1.2 var(--txt); }
+  #horas .carta.on { border-color:var(--tinta); box-shadow:0 8px 0 var(--tinta); }
+  #horas .carta .r { font:600 18px/1.3 var(--txt); }
+  #horas .carta.ok { background:#e6f6ec; } #horas .carta.nok { background:#fdeaea; } #horas .carta.leve { background:#fff8e1; }
+  #pararsim .cx3 { position:absolute; left:96px; top:340px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  #pararsim .cx3 div { padding:26px; border-radius:18px; background:#fff; border:3px solid var(--linha); font:600 26px/1.35 var(--txt); text-align:center; min-height:230px; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; }
+  #pararsim .cx3 div b { font-size:64px; line-height:1; }
+  #pararsim .cx3 div.ok { background:#e6f6ec; border-color:var(--ok); } #pararsim .cx3 div.nok { background:#fdeaea; border-color:var(--acento); }
+  #planob .ops2 { position:absolute; left:96px; top:360px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  #planob .ops2 button { padding:26px; border-radius:18px; border:3px solid var(--linha); background:#fff; cursor:pointer; font:600 26px/1.3 var(--txt); min-height:200px; }
+  #planob .ops2 button span { display:block; font-size:56px; margin-bottom:10px; }
+  #planob .ops2 button.ok { background:#e6f6ec; border-color:var(--ok); } #planob .ops2 button.nok { background:#fdeaea; border-color:var(--acento); }
+  #planob .pts { font:700 26px/1 var(--mono); color:var(--acento); }
   #fim h1 { left:96px; top:240px; width:1300px; font-size:126px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
 </style>
@@ -260,6 +293,15 @@
     </table>
   </section>
 
+  <!-- 20 HORAS -->
+  <section class="slide" id="horas" data-nome="Simulação: só dá para testar 2">
+    <header class="cab"><span class="cod">// simulação · pouco tempo</span><h2 class="tit enx">Só dá tempo de testar 2. Quais?</h2></header>
+    <p class="pergunta en" style="--d:150">👉 Clique em <b>2 partes</b> do Escola Nota10 para testar. Depois, lance o sistema.</p>
+    <div class="cartas en" style="--d:250" id="hrCartas"></div>
+    <div class="baixo en" style="--d:350"><button class="btnx verde" id="hrLanca" disabled>🚀 Lançar o sistema</button><button class="btnx" id="hrZ">↺ De novo</button><p class="res" id="hrRes"></p></div>
+  </section>
+
+
   <!-- 9 SUITES -->
   <section class="slide" id="suites" data-nome="Suítes por risco no DEV CODE">
     <header class="cab"><span class="cod">// DEV CODE</span><h2 class="tit enx">O risco organiza as suítes</h2></header>
@@ -337,6 +379,15 @@
     </div>
   </section>
 
+  <!-- PODE PARAR DE TESTAR? -->
+  <section class="slide" id="pararsim" data-nome="Simulação: já pode parar?">
+    <header class="cab"><span class="cod">// simulação · critério de saída</span><h2 class="tit enx">Já pode parar de testar?</h2></header>
+    <p class="pergunta en" style="--d:150">O plano diz: só pode parar quando <b>os 3 itens</b> estiverem ✅.</p>
+    <div class="cx3 en" style="--d:250" id="paCrit"></div>
+    <div class="baixo en" style="--d:350"><button class="btnx verde" data-pa="1">✅ Pode parar</button><button class="btnx verm" data-pa="0">✋ Ainda não</button><button class="btnx" id="paProx">Próxima ▶</button><p class="res" id="paRes"></p></div>
+  </section>
+
+
   <!-- 16 CRONOGRAMA -->
   <section class="slide" id="crono" data-nome="Cronograma e papéis">
     <header class="cab"><span class="cod">// 2 semanas · 10 dias úteis</span><h2 class="tit enx">Cronograma e papéis</h2></header>
@@ -368,6 +419,15 @@
       </tbody>
     </table>
   </section>
+
+  <!-- PLANO B -->
+  <section class="slide" id="planob" data-nome="Simulação: deu ruim, e agora?">
+    <header class="cab"><span class="cod">// simulação · plano B</span><h2 class="tit enx">Deu ruim! Qual é o plano B?</h2></header>
+    <p class="pergunta en" style="--d:150" id="pbSit"></p>
+    <div class="ops2 en" style="--d:250" id="pbOps"></div>
+    <div class="baixo en" style="--d:350"><p class="res" id="pbExp"></p><span class="pts" id="pbPts">0/4</span></div>
+  </section>
+
 
   <!-- 18 UMA PAGINA -->
   <section class="slide" id="umapagina" data-nome="Plano de uma página">
@@ -588,6 +648,66 @@
   };
 
   Deck.on("crono", { entra(s) { setTimeout(() => s.classList.add("ativo"), 300); }, sai(s) { s.classList.remove("ativo"); } });
+
+  /* ===== revisão 2026-12 ===== */
+  /* só dá para testar 2 */
+  const HR = [['🔐', 'Login', 'g', 'Bug: entra sem senha!'], ['🧮', 'Média', 'g', 'Bug: aluno aprovado com 5,9!'], ['🖼️', 'Foto do perfil', 'l', 'Bug: foto aparece cortada'], ['🎨', 'Cores', 'l', 'Bug: rodapé cinza claro'], ['📋', 'Ordem da lista', 'l', 'Bug: “Álvaro” no fim da lista']];
+  let hrSel = [];
+  function hrMonta() { hrSel = []; document.getElementById('hrRes').innerHTML = ''; document.getElementById('hrLanca').disabled = true;
+    document.getElementById('hrCartas').innerHTML = HR.map((h, k) => `<div class="carta" data-k="${k}"><span class="em">${h[0]}</span><h3>${h[1]}</h3><span class="r"></span></div>`).join('');
+    document.querySelectorAll('#hrCartas .carta').forEach(c => c.onclick = e => { pare(e); if (document.getElementById('hrRes').innerHTML) return; const k = +c.dataset.k;
+      if (hrSel.includes(k)) hrSel = hrSel.filter(x => x !== k); else if (hrSel.length < 2) hrSel.push(k);
+      document.querySelectorAll('#hrCartas .carta').forEach(x => x.classList.toggle('on', hrSel.includes(+x.dataset.k)));
+      document.getElementById('hrLanca').disabled = hrSel.length !== 2; }); }
+  hrMonta();
+  document.getElementById('hrLanca').onclick = e => { pare(e); let graves = 0;
+    document.querySelectorAll('#hrCartas .carta').forEach(c => { const k = +c.dataset.k, h = HR[k], r = c.querySelector('.r');
+      if (hrSel.includes(k)) { c.className = 'carta ok'; r.innerHTML = '✅ Testado: bug achado a tempo'; }
+      else if (h[2] === 'g') { graves++; c.className = 'carta nok'; r.innerHTML = '😱 ' + h[3]; }
+      else { c.className = 'carta leve'; r.innerHTML = '😅 ' + h[3]; } });
+    const res = document.getElementById('hrRes');
+    res.innerHTML = graves >= 2 ? '❌ Testou o que menos importava. Bugs graves chegaram aos alunos.' : graves === 1 ? '⚠️ Quase! Ainda escapou 1 bug grave. Comece pelo que <b>mais dói</b> se quebrar.' : '🏆 Escolheu pelo risco!';
+    res.style.color = graves ? 'var(--acento)' : 'var(--ok)'; if (!graves) confete(50); };
+  document.getElementById('hrZ').onclick = e => { pare(e); hrMonta(); };
+
+  /* já pode parar? */
+  const PAS = [
+    [['🧪', 'Todos os testes importantes feitos', 1], ['🐛', 'Nenhum bug grave aberto', 1], ['📄', 'Relatório guardado', 1], 'Os 3 estão ✅. Pode parar!'],
+    [['🧪', 'Faltam 8 testes importantes', 0], ['🐛', 'Nenhum bug grave aberto', 1], ['📄', 'Relatório guardado', 1], 'Faltam testes importantes. “Deve estar bom” não vale!'],
+    [['🧪', 'Todos os testes importantes feitos', 1], ['🐛', '1 bug grave aberto', 0], ['📄', 'Relatório guardado', 1], 'Tem bug grave aberto. Primeiro corrige.'],
+    [['🧪', 'Todos os testes importantes feitos', 1], ['🐛', 'Nenhum bug grave aberto', 1], ['📄', 'Esqueceu de salvar o relatório', 0], 'Sem relatório, não tem prova. Salva e pronto!']
+  ];
+  let paI = 0, paFeito = false;
+  function paMostra() { paFeito = false; document.getElementById('paRes').innerHTML = '';
+    document.getElementById('paCrit').innerHTML = PAS[paI].slice(0, 3).map(c => `<div><b>${c[0]}</b>${c[1]}</div>`).join(''); }
+  paMostra();
+  document.querySelectorAll('#pararsim [data-pa]').forEach(b => b.onclick = e => { pare(e); if (paFeito) return; paFeito = true;
+    const c = PAS[paI], pode = !!(c[0][2] && c[1][2] && c[2][2]), certo = (b.dataset.pa === '1') === pode;
+    document.querySelectorAll('#paCrit div').forEach((el, k) => el.classList.add(c[k][2] ? 'ok' : 'nok'));
+    const r = document.getElementById('paRes'); r.innerHTML = (certo ? '🎯 Isso! ' : '🤔 Não. ') + c[3]; r.style.color = certo ? 'var(--ok)' : 'var(--acento)'; if (certo) confete(25); });
+  document.getElementById('paProx').onclick = e => { pare(e); paI = (paI + 1) % PAS.length; paMostra(); };
+
+  /* plano B */
+  const PB = [
+    ['🌐 A internet do laboratório caiu.', [['⏳', 'Esperar voltar', 0], ['💾', 'Usar o site que baixamos antes', 1], ['🏠', 'Ir embora', 0]], 'O plano mandava baixar o site antes. Problema resolvido!'],
+    ['📦 A versão nova atrasou.', [['😴', 'Ficar parado', 0], ['🧪', 'Testar a versão antiga enquanto isso', 1], ['🙈', 'Não testar a nova', 0]], 'Não perde tempo e, quando chegar, testa o mais importante.'],
+    ['🤒 Sua dupla faltou.', [['📂', 'Abrir os testes que ela salvou no GitHub', 1], ['😩', 'Refazer tudo sozinho', 0], ['📅', 'Deixar para depois do prazo', 0]], 'Testes salvos e compartilhados: qualquer um continua.'],
+    ['🐛 Quase todos os bugs estão na média.', [['➗', 'Testar a média ainda mais', 1], ['🛑', 'Parar de testar a média', 0], ['🎲', 'Testar qualquer coisa', 0]], 'Onde tem muito bug, costuma ter mais (Aula 01).']
+  ];
+  let pbI = 0, pbP = 0, pbOk = true;
+  function pbMostra() { pbOk = true; const c = PB[pbI];
+    document.getElementById('pbSit').innerHTML = `<span style="color:var(--acento);font:700 18px/1 var(--mono)">PROBLEMA ${pbI + 1} DE 4</span><br>${c[0]} <b>O que fazer?</b>`;
+    document.getElementById('pbExp').innerHTML = '';
+    const ops = document.getElementById('pbOps'); ops.innerHTML = '';
+    c[1].forEach(o => { const b = document.createElement('button'); b.innerHTML = `<span>${o[0]}</span>${o[1]}`;
+      b.onclick = e => { pare(e); if (!pbOk) return; pbOk = false; if (o[2]) pbP++;
+        [...ops.children].forEach((x, k) => { if (c[1][k][2]) x.classList.add('ok'); }); if (!o[2]) b.classList.add('nok');
+        const ex = document.getElementById('pbExp'); ex.innerHTML = (o[2] ? '✅ ' : '❌ ') + c[2]; ex.style.color = o[2] ? 'var(--ok)' : 'var(--acento)';
+        document.getElementById('pbPts').textContent = pbP + '/4';
+        setTimeout(() => { pbI++; if (pbI < PB.length) pbMostra(); else { document.getElementById('pbSit').innerHTML = `🏁 Fim! ${pbP} de 4.`; ops.innerHTML = ''; ex.innerHTML = '<button class="btnx" id="pbDe">↺ Jogar de novo</button>'; document.getElementById('pbDe').onclick = e => { pare(e); pbI = 0; pbP = 0; document.getElementById('pbPts').textContent = '0/4'; pbMostra(); }; if (pbP >= 3) confete(50); } }, 2600); };
+      ops.append(b); }); }
+  pbMostra();
+
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
 </body>
