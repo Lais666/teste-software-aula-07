@@ -107,6 +107,8 @@
 
   /* simulações simples */
   .slide .pergunta { position:absolute; left:96px; top:258px; width:1408px; margin:0; font:600 30px/1.35 var(--txt); }
+  #pararsim .c7 .c span b { font:inherit; font-weight:700; }
+  .slide .quizbox .pergunta { position:static; width:auto; font:700 38px/1.2 var(--txt); margin:0 0 24px; }
   .slide .baixo { position:absolute; left:96px; top:640px; width:1408px; display:flex; gap:14px; align-items:center; }
   .slide .baixo .res { margin:0 0 0 10px; flex:1; font:700 26px/1.35 var(--txt); }
   #fim h1 { left:96px; top:240px; width:1300px; font-size:126px; }
@@ -629,10 +631,11 @@
     E7(["Média", "Login"].map((t, i) => cx(60, 70 + i * 90, 230, 70, t, "#f7c7cb", 30) + visto("v" + i, 345, 105 + i * 90)).join("") + bon(180, 428, .95, "bo") + fala(330, 262, "Acabou!", "f1", 150, OK), async (c, k) => { luz(k, "vd"); k.diz("Tudo de risco alto foi testado?"); for (const i of [0, 1]) { await c.espera(800); k.poe(".v" + i); } luz(k, "vm"); k.poe(".f1"); k.diz("🏁 <b>Pode terminar.</b>"); })]);
 
   /* já pode parar? */
-  (() => { const g = document.querySelector("#pararsim .c7"), f = document.querySelector("#pararsim .falaG"), T = [["robo", "Risco alto: tudo testado", "Risco alto: <b>faltam 8 testes</b>"], ["bug", "Nenhum bug grave", "<b>1 bug grave</b> aberto"], ["papel", "Relatório salvo", "Relatório <b>não</b> foi salvo"]], R = [[1, 0, 1, "Tem bug grave aberto. <b>Primeiro conserta.</b>"], [1, 1, 1, "Os 3 estão prontos. <b>Pode parar!</b>"], [0, 1, 1, "Falta teste importante. “Deve estar bom” não vale."], [1, 1, 0, "Sem relatório, não tem prova. <b>Salve e pronto.</b>"]]; let i, feito;
-    const m = () => { feito = 0; f.innerHTML = `Situação ${i + 1} de ${R.length}. Olhe os 3 itens. <b>Já pode parar?</b>`; g.innerHTML = T.map((t, k) => `<div class="c">${ic(t[0])}<span style="font-weight:600">${t[R[i][k] ? 1 : 2]}</span></div>`).join(""); };
-    document.querySelectorAll("#pararsim [data-pa]").forEach(b => b.onclick = e => { pare(e); if (feito) return; feito = 1; const r = R[i], ok = +b.dataset.pa === (r[0] & r[1] & r[2]); [...g.children].forEach((x, k) => x.classList.add(r[k] ? "bem" : "mal")); f.innerHTML = (ok ? "✅ Isso! " : "❌ Quase. ") + r[3]; if (ok) confete(30); });
-    $id("paP").onclick = e => { pare(e); i = (i + 1) % R.length; m(); }; i = 0; m(); Deck.on("pararsim", { entra() { i = 0; m(); } }); })();
+  (() => { const g = document.querySelector("#pararsim .c7"), f = document.querySelector("#pararsim .falaG"), T = [["robo", "Risco alto: tudo testado", "Risco alto: <b>faltam 8 testes</b>"], ["bug", "Nenhum bug grave", "<b>1 bug grave</b> aberto"], ["papel", "Relatório salvo", "Relatório <b>não</b> foi salvo"]], R = [[1, 0, 1, "Tem bug grave aberto. <b>Primeiro conserta.</b>"], [1, 1, 1, "Os 3 estão prontos. <b>Pode parar!</b>"], [0, 1, 1, "Falta teste importante. “Deve estar bom” não vale."], [1, 1, 0, "Sem relatório, não tem prova. <b>Salve e pronto.</b>"]]; let i, feito, pts; const P = $id("paP"), op = document.querySelectorAll("#pararsim [data-pa]");
+    const m = () => { if (!i) pts = 0; feito = 0; op.forEach(b => b.style.display = ""); P.style.visibility = "hidden"; f.innerHTML = `Situação ${i + 1} de ${R.length}. Olhe os 3 itens. <b>Já pode parar?</b>`; g.innerHTML = T.map((t, k) => `<div class="c">${ic(t[0])}<span style="font-weight:600">${t[R[i][k] ? 1 : 2]}</span></div>`).join(""); };
+    document.querySelectorAll("#pararsim [data-pa]").forEach(b => b.onclick = e => { pare(e); if (feito) return; feito = 1; const r = R[i], ok = +b.dataset.pa === (r[0] & r[1] & r[2]); [...g.children].forEach((x, k) => x.classList.add(r[k] ? "bem" : "mal")); f.innerHTML = (ok ? "✅ Isso! " : "❌ Quase. ") + r[3]; if (ok) { pts++; confete(30); } P.textContent = i < R.length - 1 ? "Próximo ▶" : "Ver resultado ▶"; P.style.visibility = ""; });
+    const fimJ = () => { op.forEach(b => b.style.display = "none"); P.textContent = "↺ Jogar de novo"; g.innerHTML = T.map(t => `<div class="c bem">${ic(t[0])}<span style="font-weight:600">${t[1]}</span></div>`).join(""); f.innerHTML = `🏁 Fim! Você acertou <b>${pts} de ${R.length}</b>. Só pode parar com <b>os 3 itens prontos</b>.`; confete(60); };
+    P.onclick = e => { pare(e); i++; if (i === R.length) fimJ(); else { if (i > R.length) i = 0; m(); } }; i = 0; m(); Deck.on("pararsim", { entra() { i = 0; m(); } }); })();
 
   /* 10 dias */
   const DX = d => 24 + (d - 1) * 136, FA = [[1, 2, "plano", "#0A8A94", "Dias 1 e 2: a <b>dupla</b> escreve o plano."], [3, 5, "criar testes", "#E08A1E", "Dias 3 a 5: a <b>dupla</b> cria os testes no DEV CODE."], [6, 9, "rodar e consertar", "#C8102E", "Dias 6 a 9: a <b>dupla</b> roda. Outra dupla <b>conserta</b> os bugs."], [10, 10, "relatório", "#39424e", "Dia 10: a <b>líder</b> mostra o relatório. Fim!"]];
